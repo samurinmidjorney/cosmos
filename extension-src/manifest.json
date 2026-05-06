@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "COSMOS — Focus Timer",
+  "short_name": "COSMOS",
+  "version": "0.1.0",
+  "description": "Pomodoro focus timer with cosmic system progression. Build your own solar system one focus session at a time.",
+  "action": {
+    "default_title": "Open COSMOS",
+    "default_icon": {
+      "16": "icon-192.png",
+      "48": "icon-192.png",
+      "128": "icon-512.png"
+    }
+  },
+  "icons": {
+    "16": "icon-192.png",
+    "48": "icon-192.png",
+    "128": "icon-512.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com"
+  }
+}

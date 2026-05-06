@@ -1,0 +1,157 @@
+.bg-star {
+  opacity: var(--base-opacity);
+  animation: bg-twinkle var(--twinkle-duration) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay);
+}
+
+.dust-particle {
+  animation: spiral-inward var(--spiral-period) linear infinite;
+  animation-delay: var(--delay);
+  opacity: var(--start-opacity);
+  transform-origin: 500px 380px;
+}
+
+.orbital-guides-group {
+  transform-origin: 500px 380px;
+  animation: guide-rotate 240s linear infinite;
+}
+
+.star-core {
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9));
+  animation: core-pulse 4s ease-in-out infinite;
+  transform-origin: center;
+}
+.halo-inner { opacity: 0.5; animation: halo-pulse-inner 4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.halo-mid   { opacity: 0.25; animation: halo-pulse-mid 6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.halo-outer { opacity: 0.12; animation: halo-pulse-outer 8s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+
+.star-rays {
+  animation: rays-rotate 60s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.central-star.eclipsed .star-core { filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3)); opacity: 0.5; }
+.central-star.eclipsed .halo-outer { opacity: 0.04; }
+.central-star.eclipsed .halo-mid { opacity: 0.08; }
+.central-star.eclipsed .halo-inner { opacity: 0.15; }
+.central-star.eclipsed .star-rays { opacity: 0.1; }
+
+.orbital-track {
+  transform-origin: 500px 380px;
+  animation: orbit var(--orbital-period, 60s) linear infinite;
+  animation-delay: var(--orbital-delay, 0s);
+}
+
+.flare-ray {
+  animation: flare-fade 0.8s ease-out forwards;
+}
+
+[data-flare-intensity="1"] .orbital-track { --wobble-amplitude: 2px; }
+[data-flare-intensity="2"] .orbital-track { --wobble-amplitude: 5px; }
+[data-flare-intensity="3"] .orbital-track { --wobble-amplitude: 10px; }
+[data-flare-intensity="4"] .orbital-track { --wobble-amplitude: 18px; }
+
+[data-flare-intensity="3"] .star-core,
+[data-flare-intensity="4"] .star-core { filter: drop-shadow(0 0 8px rgba(255, 200, 100, 0.7)); }
+
+[data-flare-intensity="3"] .bg-star,
+[data-flare-intensity="4"] .bg-star { filter: brightness(0.85); }
+
+.cosmic-scene[data-eclipsed="true"] {
+  filter: brightness(0.5) saturate(0.7);
+  transition: filter 1s ease;
+}
+.cosmic-scene[data-eclipsed="true"] .central-star { opacity: 0.4; }
+.cosmic-scene[data-eclipsed="true"] .orbital-track {
+  animation-duration: calc(var(--orbital-period, 60s) * 3) !important;
+  opacity: 0.6;
+}
+
+.flare-banner {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 100, 60, 0.3);
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: rgba(255, 200, 150, 0.9);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  animation: banner-fade-in 0.4s ease-out forwards;
+  pointer-events: none;
+  z-index: 5;
+}
+.flare-banner[data-intensity="3"],
+.flare-banner[data-intensity="4"] {
+  border-color: rgba(255, 80, 40, 0.6);
+  color: rgba(255, 180, 130, 1);
+}
+.eclipse-banner {
+  border-color: rgba(120, 130, 160, 0.4);
+  color: rgba(180, 190, 220, 0.9);
+}
+
+.scene-corner-status {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.stage-transition-flash {
+  position: absolute;
+  inset: 0;
+  background: white;
+  pointer-events: none;
+  animation: stage-flash 0.6s ease-out forwards;
+  z-index: 6;
+}
+
+.distract-button {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--text-tertiary);
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  z-index: 5;
+  transition: all 0.2s;
+}
+.distract-button:hover { color: var(--text-secondary); border-color: var(--border-medium); }
+
+.drop-banner {
+  position: absolute;
+  top: 70px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+  z-index: 5;
+  animation: banner-fade-in 0.4s ease-out forwards;
+}

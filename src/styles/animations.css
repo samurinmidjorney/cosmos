@@ -1,0 +1,107 @@
+@keyframes bg-twinkle {
+  0%, 100% { opacity: var(--base-opacity); }
+  50% { opacity: calc(var(--base-opacity) * 1.8); }
+}
+
+@keyframes guide-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spiral-inward {
+  0% {
+    transform:
+      rotate(var(--initial-angle))
+      translateX(var(--initial-radius))
+      rotate(calc(-1 * var(--initial-angle)));
+    opacity: var(--start-opacity);
+  }
+  85% { opacity: var(--start-opacity); }
+  100% {
+    transform:
+      rotate(calc(var(--initial-angle) + 720deg))
+      translateX(20px)
+      rotate(calc(-1 * var(--initial-angle) - 720deg));
+    opacity: 0;
+  }
+}
+
+@keyframes wisp-drift-0 {
+  0% { transform: translateX(-100px); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(200px); opacity: 0; }
+}
+@keyframes wisp-drift-1 {
+  0% { transform: translateX(-150px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(250px); opacity: 0; }
+}
+@keyframes wisp-drift-2 {
+  0% { transform: translateX(150px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(-250px); opacity: 0; }
+}
+@keyframes wisp-drift-3 {
+  0% { transform: translateX(100px); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(-200px); opacity: 0; }
+}
+
+@keyframes core-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@keyframes halo-pulse-inner {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+@keyframes halo-pulse-mid {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.15); }
+}
+@keyframes halo-pulse-outer {
+  0%, 100% { opacity: 0.12; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(1.2); }
+}
+@keyframes rays-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(var(--initial-angle, 0deg)); }
+  to { transform: rotate(calc(var(--initial-angle, 0deg) + 360deg)); }
+}
+
+@keyframes wobble {
+  0%, 100% { translate: 0 0; }
+  50% { translate: var(--wobble-amplitude, 0px) 0; }
+}
+
+@keyframes flare-fade {
+  0% { opacity: 0; transform: scale(0.5); }
+  20% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+
+@keyframes banner-fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 0.85; transform: translateY(0); }
+}
+
+@keyframes stage-flash {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

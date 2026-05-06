@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-standalone
+dist-extension
+cosmos-extension.zip
+*.local
+.DS_Store
+.vite

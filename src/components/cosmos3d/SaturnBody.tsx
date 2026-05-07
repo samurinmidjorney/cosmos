@@ -107,7 +107,7 @@ export function SaturnBody({ size }: Props) {
 
   return (
     <group ref={groupRef}>
-      <mesh ref={planetRef} rotation={[0.4, 0, 0]}>
+      <mesh ref={planetRef} rotation={[0.4, 0, 0]} castShadow receiveShadow>
         <sphereGeometry args={[size, 64, 64]} />
         <meshStandardMaterial map={saturnMap} roughness={1.0} metalness={0} />
       </mesh>

@@ -299,7 +299,18 @@ function SingleStar({ spec }: { spec: StarSpec }) {
         />
       </mesh>
       <Glare radius={spec.radius} scale={spec.glareScale} color={spec.glareColor} />
-      <pointLight color={new THREE.Color(...spec.lightColor)} intensity={spec.lightIntensity} distance={200} decay={1.0} />
+      <pointLight
+        color={new THREE.Color(...spec.lightColor)}
+        intensity={spec.lightIntensity}
+        distance={200}
+        decay={1.0}
+        castShadow
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
+        shadow-bias={-0.0005}
+        shadow-camera-near={0.5}
+        shadow-camera-far={80}
+      />
     </group>
   );
 }

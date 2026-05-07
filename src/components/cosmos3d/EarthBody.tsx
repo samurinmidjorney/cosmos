@@ -69,7 +69,7 @@ export function EarthBody({ size }: Props) {
   return (
     <group ref={groupRef}>
       {/* Earth surface */}
-      <mesh ref={earthRef}>
+      <mesh ref={earthRef} castShadow receiveShadow>
         <sphereGeometry args={[size, 64, 64]} />
         <meshStandardMaterial map={earthMap} roughness={0.85} metalness={0} />
       </mesh>

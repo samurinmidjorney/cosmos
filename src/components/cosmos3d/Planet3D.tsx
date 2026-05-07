@@ -54,7 +54,7 @@ export function Planet3D({ variant, size, spinSpeed }: Props) {
 
   if (spec.kind === 'rocky') {
     return (
-      <mesh ref={ref}>
+      <mesh ref={ref} castShadow receiveShadow>
         <icosahedronGeometry args={[size, 1]} />
         <meshStandardMaterial color={new THREE.Color(...spec.tint)} roughness={1.0} flatShading />
       </mesh>
@@ -84,7 +84,7 @@ function TexturedBody({ spec, size, spinSpeed }: { spec: Extract<PlanetSpec, { k
   const emissive = spec.emissive ?? 0;
 
   return (
-    <mesh ref={ref}>
+    <mesh ref={ref} castShadow receiveShadow>
       <sphereGeometry args={[size, 64, 64]} />
       <meshStandardMaterial
         map={texture}

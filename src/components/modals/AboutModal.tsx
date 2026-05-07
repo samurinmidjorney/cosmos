@@ -30,6 +30,16 @@ export function AboutModal({ open, onClose }: Props) {
           </a>
           <p className="about-author-note">{t('about.authorNote')}</p>
         </div>
+
+        <div className="about-credits">
+          <span className="about-section-label">{t('about.credits')}</span>
+          <p className="about-credits-text">
+            {t('about.creditsText')}{' '}
+            <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer" className="about-credits-link">
+              solarsystemscope.com/textures
+            </a>
+          </p>
+        </div>
       </div>
 
       <style>{`
@@ -81,6 +91,11 @@ export function AboutModal({ open, onClose }: Props) {
         .about-author-note {
           font-size: 12px; color: var(--text-tertiary); margin: 0; line-height: 1.5;
         }
+
+        .about-credits { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; border-top: 1px solid var(--border-soft); }
+        .about-credits-text { font-size: 11px; color: var(--text-tertiary); margin: 0; line-height: 1.5; }
+        .about-credits-link { color: var(--text-secondary); text-decoration: underline; text-decoration-color: var(--border-medium); text-underline-offset: 2px; }
+        .about-credits-link:hover { color: var(--text-primary); }
       `}</style>
     </Modal>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
-import { CosmicScene } from './components/cosmos/CosmicScene';
+import { CosmicSceneSwitch } from './components/cosmos/CosmicSceneSwitch';
 import { TimerCard } from './components/panel/TimerCard';
 import { TabsCard } from './components/panel/TabsCard';
 import { GalaxyArchive } from './components/modals/GalaxyArchive';
@@ -57,7 +57,7 @@ export function App() {
         onOpenRules={() => setRulesOpen(true)}
         onOpenAbout={() => setAboutOpen(true)}
       />
-      <CosmicScene flashKey={flashKey} drop={drop} />
+      <CosmicSceneSwitch flashKey={flashKey} drop={drop} />
       <div className="right-panel">
         <TimerCard />
         <TabsCard />

@@ -13,13 +13,23 @@ export function Header({ onOpenArchive, onOpenRules, onOpenAbout }: Props) {
   const t = useT();
   const lang = useCosmosStore(s => s.language);
   const setLang = useCosmosStore(s => s.setLanguage);
+  const viewMode = useCosmosStore(s => s.viewMode);
+  const setViewMode = useCosmosStore(s => s.setViewMode);
 
   return (
     <header className="app-header">
       <h1 className="app-title">COSMOS</h1>
       <div className="header-actions">
         <button
-          className="btn-circle header-btn header-lang"
+          className="btn-circle header-btn header-mono"
+          onClick={() => setViewMode(viewMode === '2d' ? '3d' : '2d')}
+          aria-label={t('header.viewMode')}
+          title={t('header.viewMode')}
+        >
+          {viewMode === '2d' ? '3D' : '2D'}
+        </button>
+        <button
+          className="btn-circle header-btn header-mono"
           onClick={() => setLang(lang === 'en' ? 'ru' : 'en')}
           aria-label={t('header.lang')}
           title={t('header.lang')}
@@ -40,7 +50,7 @@ export function Header({ onOpenArchive, onOpenRules, onOpenAbout }: Props) {
       <style>{`
         .header-actions { display: flex; gap: 8px; align-items: center; }
         .header-btn { width: 40px; height: 40px; }
-        .header-lang {
+        .header-mono {
           font-family: var(--font-mono);
           font-size: 11px;
           font-weight: 500;

@@ -9,6 +9,7 @@ const en: Dict = {
   'header.archive': 'Galaxy archive',
   'header.sound': 'Sound',
   'header.lang': 'Switch language',
+  'header.viewMode': 'Toggle 2D / 3D view',
 
   // Footer
   'footer.dormant': 'LOCAL ENVIRONMENT ACTIVE',
@@ -72,6 +73,7 @@ const en: Dict = {
   'scene.eclipsed': 'Eclipsed',
   'scene.distract': 'I got distracted',
   'scene.eclipseBanner': 'System eclipsed',
+  'scene.dragToOrbit': 'Drag to orbit · scroll to zoom',
 
   // Flare banners
   'flare.1': 'Solar wind detected',
@@ -141,6 +143,8 @@ const en: Dict = {
   'about.dataValue': 'Local-only — your device',
   'about.madeBy': 'Made by',
   'about.authorNote': 'Personal Telegram channel — notes on design, focus, and cosmic things.',
+  'about.credits': 'Credits',
+  'about.creditsText': '3D planet textures by Solar System Scope, licensed under CC BY 4.0.',
 
   // Rules
   'rules.title': 'How it works',
@@ -177,6 +181,7 @@ const ru: Dict = {
   'header.archive': 'Архив галактик',
   'header.sound': 'Звук',
   'header.lang': 'Сменить язык',
+  'header.viewMode': 'Переключить 2D / 3D режим',
 
   // Footer
   'footer.dormant': 'ЛОКАЛЬНАЯ СРЕДА АКТИВНА',
@@ -240,6 +245,7 @@ const ru: Dict = {
   'scene.eclipsed': 'Затмение',
   'scene.distract': 'Я отвлёкся',
   'scene.eclipseBanner': 'Система в затмении',
+  'scene.dragToOrbit': 'Тяни мышью · колесо — приближение',
 
   // Flare banners
   'flare.1': 'Зафиксирован солнечный ветер',
@@ -309,6 +315,8 @@ const ru: Dict = {
   'about.dataValue': 'Только локально — на твоём устройстве',
   'about.madeBy': 'Автор',
   'about.authorNote': 'Личный канал в Telegram — заметки про дизайн, фокус и космические штуки.',
+  'about.credits': 'Благодарности',
+  'about.creditsText': 'Текстуры 3D-планет от Solar System Scope, лицензия CC BY 4.0.',
 
   // Rules
   'rules.title': 'Как это работает',

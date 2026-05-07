@@ -57,6 +57,20 @@ export function Defs() {
       <filter id="soft-blur">
         <feGaussianBlur stdDeviation="2" />
       </filter>
+
+      <filter id="deep-blur" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="38" />
+      </filter>
+
+      <filter id="grain-filter" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" />
+        <feColorMatrix
+          values="0 0 0 0 1
+                  0 0 0 0 1
+                  0 0 0 0 1
+                  0 0 0 1.4 -0.1"
+        />
+      </filter>
     </defs>
   );
 }

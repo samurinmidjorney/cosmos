@@ -58,6 +58,7 @@ export interface CosmosState {
   soundPreset: string;
   soundVolume: number;
   language: 'en' | 'ru';
+  viewMode: '2d' | '3d';
 
   // actions
   awardSessionRewards: (args: {
@@ -84,6 +85,7 @@ export interface CosmosState {
   setSoundPreset: (id: string) => void;
   setSoundVolume: (v: number) => void;
   setLanguage: (l: 'en' | 'ru') => void;
+  setViewMode: (m: '2d' | '3d') => void;
   resetForNewGalaxy: () => void;
 }
 
@@ -164,6 +166,7 @@ export const useCosmosStore = create<CosmosState>()(
       soundPreset: 'silent',
       soundVolume: 50,
       language: (typeof navigator !== 'undefined' && navigator.language?.startsWith('ru') ? 'ru' : 'en'),
+      viewMode: '2d',
 
       awardSessionRewards: ({ minutes, perfect, survivedFlare, durationKey, startedHour, eclipsed }) => {
         const owned = get().ownedGravitational;
@@ -417,6 +420,7 @@ export const useCosmosStore = create<CosmosState>()(
       setSoundPreset: (id) => set({ soundPreset: id }),
       setSoundVolume: (v) => set({ soundVolume: v }),
       setLanguage: (l) => set({ language: l }),
+      setViewMode: (m) => set({ viewMode: m }),
 
       resetForNewGalaxy: () => {
         set(s => ({

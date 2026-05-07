@@ -9,7 +9,6 @@ import { EarthBody } from './EarthBody';
 import { SaturnBody } from './SaturnBody';
 import { Stars3D } from './Stars3D';
 import { Skybox3D } from './Skybox3D';
-import { Nebula3D } from './Nebula3D';
 import { Phenomena3D } from './Phenomena3D';
 import { getBackground3D } from './backgrounds3d';
 import { useCosmosStore } from '../../state/useCosmosStore';
@@ -44,7 +43,6 @@ export function Scene3D() {
 
       <Suspense fallback={null}>
         <Skybox3D milkyWayVisibility={cfg.milkyWayVisibility} tint={cfg.milkyWayTint} />
-        <Nebula3D seed={`nebula-${activeBg}`} />
         <Stars3D count={cfg.starDensity} tint={cfg.starTint} seed={`stars-${activeBg}`} />
         <Star3D starType={starType as StarTypeId} />
         <SystemBodies stage={stage} ownedOrbital={ownedOrbital} />

@@ -1,150 +1,129 @@
-# COSMOS — handoff notes
+# Cosmodoro — handoff notes
 
-Quick brief for picking up the project in a new Claude session.
+Quick brief for picking up the project in a new Claude session. **Always also consult the project knowledge base at `/Users/romansamurin/cosmodoro-kb/`** — `CLAUDE.md` there is the entry point.
 
 ## What this is
 
-Pomodoro focus timer where each session builds a cosmic system. Two view modes:
-- **2D** (`src/components/cosmos/`) — original Endel-aesthetic SVG scene
-- **3D** (`src/components/cosmos3d/`) — Three.js / R3F realistic scene with NASA textures
-
-User toggles between modes via the `2D`/`3D` round button in the header.
+A Pomodoro focus timer where each completed session contributes mass to a 3D cosmic system. Internally still called COSMOS in code identifiers (don't rename — it would wipe user progress); publicly **Cosmodoro**.
 
 ## Tech
 
 - React 18 + TypeScript + Vite
-- Zustand v5 for state (persisted in localStorage as `cosmos-state`)
-- @react-three/fiber v8 + @react-three/drei v9 + @react-three/postprocessing v2 (NOT v9/10 — those need React 19)
+- Zustand v5 for state (persisted in `localStorage` as `cosmos-state` — keep the key)
+- @react-three/fiber **v8** + @react-three/drei v9 + @react-three/postprocessing v2 (locked — v9/10 of R3F require React 19)
 - three v0.184
-- Tone.js (lazy-loaded for soundscape)
+- Tone.js (lazy-loaded for soundscape) + raw Web Audio for one-shots (chime, click, effects)
 - vite-plugin-pwa, vite-plugin-singlefile
 
 ## Build targets
 
 ```bash
 npm run dev              # local dev — http://127.0.0.1:5173
-npm run build            # standard PWA → dist/
-npm run build:standalone # one HTML file → dist-standalone/index.html (~10 MB with textures inlined)
+npm run build            # standard PWA → dist/  (used for Beget deploy)
+npm run build:standalone # single HTML file → dist-standalone/index.html (~10 MB with textures inlined)
 npm run build:extension  # Chrome extension → dist-extension/ + cosmos-extension.zip
 ```
 
-The 3D bundle is lazy-loaded (~1 MB chunk), so 2D-only users don't pay for Three.js.
+## Deployment
 
-Artefacts also copied to `~/Desktop/COSMOS.html` and `~/Desktop/COSMOS-extension.zip` after each build.
+Hosted on **Beget shared hosting** at https://cosmodoro.app.
+- Account: `samurin88`, server `samurin88.beget.tech`
+- Site folder: `~/cosmodoro.app/public_html/`
+- Domain registered through Beget, Let's Encrypt SSL auto-issued
+- Also owned (parked / for redirect): `cosmodoro.ru`
+- Deploy: `npm run build` → zip `dist/` → upload via Beget File Manager → extract into `public_html/`
+
+Full deploy guide: `/Users/romansamurin/cosmodoro-kb/wiki/build-and-deploy.md`
 
 ## Project structure
 
 ```
 src/
-  App.tsx                            # root, wires hooks + modals
+  App.tsx                            # root; wires hooks, modals, global click sound, status-change cues
   state/
-    useCosmosStore.ts                # persisted: stardust, particles, owned items, language, viewMode
-    useSessionStore.ts               # volatile: timer state, session status
+    useCosmosStore.ts                # PERSISTED: stardust, particles, owned items, settings, language, etc.
+    useSessionStore.ts               # VOLATILE: timer state, status (idle | work | break | paused)
   hooks/
-    useSessionTimer.ts               # tick + chime + drop on completion
+    useSessionTimer.ts               # tick + complete handler; awards rewards, fires chime/notification, auto-start break
   components/
-    layout/                          # Header (5 round buttons), Footer
-    panel/                           # TimerCard, TabsCard (Status/Missions/Shop)
-    modals/                          # GalaxyArchive, RulesModal, AboutModal
-    cosmos/                          # 2D SVG scene (CosmicScene + sub-layers)
-    cosmos3d/                        # 3D Three.js scene
-    sound/SoundToggle.tsx
-  cosmos3d/                          # ALL 3D code
-    Scene3D.tsx                      # main Canvas, OrbitControls, postFX, system bodies wiring
-    Star3D.tsx                       # central star — plasma shader + 7 type variants
-    Planet3D.tsx                     # planets — meshStandardMaterial + texture per variant
-    EarthBody.tsx                    # special: surface + clouds + atmosphere
-    SaturnBody.tsx                   # special: planet + textured rings
-    Stars3D.tsx                      # background point cloud
-    Skybox3D.tsx                     # Milky Way panorama sphere
-    Phenomena3D.tsx                  # shooting stars, comets in 3D
-    backgrounds3d.ts                 # per-background config (skybox visibility, ambient, fog)
+    layout/                          # Header (5 round buttons: Rules, About, Archive, Settings, Sound), Footer
+    panel/                           # TimerCard, TabsCard (Status/Missions/Shop with segmented control)
+    modals/                          # Modal (shared), GalaxyArchive, RulesModal, AboutModal, SettingsModal
+    cosmos3d/                        # 3D Three.js scene (only renderer)
+      CosmicScene3D.tsx              # Suspense + HUD wrapper around Scene3D
+      Scene3D.tsx                    # Canvas, OrbitControls, simple Bloom + Vignette postFX, system bodies
+      Star3D.tsx                     # Plasma-shader central star, 7 type variants + black hole + binary
+      Planet3D.tsx                   # Generic planet variants with NASA textures
+      EarthBody.tsx, SaturnBody.tsx  # Special composites (atmosphere, rings)
+      Stars3D.tsx                    # Background point cloud
+      Skybox3D.tsx                   # Milky Way panorama sphere
+      Phenomena3D.tsx                # Comets, shooting stars
+      backgrounds3d.ts               # Per-background config (skybox, ambient, fog, star density)
+    sound/SoundToggle.tsx            # Sound dropdown in header
   lib/
-    catalogs/                        # game data: gravitational, orbital, phenomena, backgrounds, starTypes, missions, achievements
-    progression/                     # stages, maturity level math
-    i18n/
-      translations.ts                # ALL UI strings (en + ru)
-      catalogs.ts                    # RU translations for catalog item names/descs
-      index.ts                       # useT, useLang, getCatalogName, getCatalogDesc helpers
+    catalogs/                        # Game data: gravitational, orbital, phenomena, backgrounds, starTypes, missions, achievements
+    progression/                     # Stage thresholds, maturity-level math
+    i18n/                            # EN/RU translation dicts + helpers
     soundscape/
-      SoundscapeManager.ts           # Tone.js presets
-      chime.ts                       # session-end Web Audio chime (no Tone dep)
-    drops/randomDrop.ts
-  textures/                          # NASA / Solar System Scope textures (CC-BY-4.0)
-    2k_sun.jpg, 2k_earth_*.jpg, 2k_jupiter.jpg, 2k_saturn.jpg + ring, etc.
-    index.ts                         # central re-export of texture imports
+      SoundscapeManager.ts           # Tone.js preset orchestrator (singleton)
+      chime.ts                       # Session-end chime (Web Audio, Tone-independent)
+      click.ts                       # UI click sound
+      effects.ts                     # Session start swell + purchase + level-up bells
+    storage/
+      indexedDB.ts                   # ArchivedGalaxy CRUD (save / list / delete / clearAll)
+    drops/randomDrop.ts              # Post-session drop roller
+  styles/
+    tokens.css                       # CSS variables: colors, spacing scale, radii, fonts
+    base.css, animations.css, cosmic-effects.css
+  textures/                          # NASA / Solar System Scope CC-BY-4.0 (sun, earth, jupiter, etc.)
 ```
 
-## Important behaviour decisions made along the way
+## State of the 3D scene (as of 2026-05-07)
 
-1. **Distraction detection (Page Visibility) was REMOVED** — user disliked it. Now the app is just a clean timer; switching tabs doesn't trigger anything. Stability bar removed too.
+Currently kept simple — basic Bloom + Vignette postprocessing only. There **was** experimentation with:
+- LensFlare + GodRays + GravitationalLensing (custom Effect)
+- Particle-cloud Nebula3D
+- 3D-volume DustRing + cylinder PoleJet
+- Kepler-elliptical orbits with eccentricity/inclination
 
-2. **Session-end chime** plays a soft Web Audio bell when timer hits 0 (Focus = ascending major triad, Orbit = descending two-tone). Volume tied to soundscape slider but min 35% so audible even with sound off.
+…all rolled back because of compounding problems (some star types not rendering, lensing breaking the chain, scene going dark). If revisiting visual upgrades, do them **one at a time**, test each star type after each change.
 
-3. **Galaxy Archive** captures SVG snapshot via `XMLSerializer` of the cosmic-scene-svg. 3D mode doesn't snapshot yet (would need canvas.toDataURL). 
+## Important behaviour decisions
 
-4. **Bilingual EN/RU** — toggle in header. Auto-detects from `navigator.language`. All catalog item names + descriptions translated. Translations in `lib/i18n/translations.ts` (UI) and `lib/i18n/catalogs.ts` (catalog items).
+1. **Distraction detection (Page Visibility) is REMOVED**. App is a clean timer; tab switching does nothing. Some legacy translation strings still mention it.
 
-5. **Dev tools** in Status tab (only `import.meta.env.DEV`): `+100 / +500 / +5000 Stardust`, `+2000 ◇ Particles`, `Reset` (clears localStorage and reloads).
+2. **Session-end chime** plays Web Audio bell when timer hits 0 (Focus = ascending major triad, Orbit = descending two-tone). Volume tied to soundscape slider with 35% min so audible even at vol=0.
 
-## 3D scene specifics — current state of last iteration
+3. **Three meditative one-shots** (`lib/soundscape/effects.ts`) bypass Tone.Destination so they play even on Silent preset:
+   - `playSessionStartSound()` — low gong on idle→work/break transition
+   - `playPurchaseSound()` — bell tap on successful shop purchase
+   - `playLevelUpSound()` — ascending fifth on stage change OR maturityLevel rise
 
-User wanted realistic textured planets + alive plasma star + electric magnetic field arcs.
+4. **Click sound on every button** — global `pointerdown` listener in App.tsx, toggleable via `uiClicksEnabled` setting.
 
-**Star3D.tsx** — central star uses a plasma shader (`PLASMA_VERT`/`PLASMA_FRAG`):
-- Multi-layer animated texture sampling with domain-warped UVs
-- 3D-position-based FBM noise overlay for surface variation
-- Per-type colour ramp (Yellow/Red Giant/White/Blue Giant/Neutron/Binary/Black Hole) — colour comes from ramp NOT texture tint, so types are visually very different
-- Pulsing hot spots
-- Soft annular `Glare` sprite around (not on the sphere)
+5. **Galaxy Archive snapshots use `canvas.toDataURL`** to capture PNGs of the 3D scene. `Scene3D.tsx` Canvas needs `gl={{ ..., preserveDrawingBuffer: true }}` for this to work.
 
-**Neutron star special** — body uses plasma shader with cyan ramp; magnetic field rendered as 10 dipole field lines (`r = L·sin²(θ)`, parametric `DipoleFieldCurve`). Each line is 3 stacked tubes (bright HDR core + cyan halo + wide soft halo) with custom `ARC_VERT`/`ARC_FRAG` shaders that:
-- **Vertex displacement** in real time via layered sines (uTime uniform) — line wiggles like a live electric arc
-- Endpoints anchored via `sin(along·π)` taper
-- Per-line random seed so all 10 arcs move independently
-- Fragment-side gap modulation `sin(along·18 + t·9)` for crackling intermittent look
-- Slow base pulse + sharp spikes for flickering opacity
+6. **Settings modal** — gear icon in header. Sections: Preferences (language, reduced motion, 3D auto-rotate, auto-start break, click sound, notifications) and Danger zone (wipe archive, reset all progress).
 
-Pole jets are crossed planes with vertical alpha-gradient texture (`makeBeamTexture`).
+7. **Bilingual EN/RU** — auto-detected, toggleable in Settings → Language. All catalog item names + descriptions translated. Author name `Roman Samurin` / `Роман Самурин` is also a translation key.
 
-**Planet variants** map to textures:
-- habitable-world → Earth (with separate cloud sphere + atmospheric Fresnel rim)
-- ring-system → Saturn with ring shader (samples linear ring tex along radial UV, computes shadow from planet)
-- gas-giant / planet-banded → Jupiter
-- planet-ice → Neptune
-- planet-volcanic → Venus tinted red
-- protoplanet → Mars with emissive
-- moon-* → Moon
-- rogue-planet → Mercury darkened
-- binary-companion-* → sun-textured small spheres (star-like)
+8. **Spacing system** — strict 8px grid via `--space-*` tokens in `tokens.css`. Half-step 4px allowed only for very tight micro-gaps. Pre-deploy audit:
+   ```bash
+   grep -rEn "(padding|margin|gap)[^:;]*:[^;{]*\b(2|3|5|6|7|9|10|11|13|14|15|17|18|19|20|21|22|23)px" src/
+   ```
+   Should return zero hits.
 
-**Backgrounds reactive in 3D** via `getBackground3D(id)` → `{ starDensity, milkyWayVisibility, milkyWayTint, ambientIntensity, ambientColor, fogColor, starTint }`. Buying / equipping different backgrounds in the shop ACTUALLY changes the 3D scene now (skybox visibility, star count, ambient tint, optional fog).
-
-**Postprocessing**: Bloom (threshold 1.0, intensity 0.55) + Vignette (darkness 0.55). HDR colours feed bloom for the glow. ACES tone mapping.
-
-## What works / known issues
-
-- 3D mode renders correctly. Star types visually distinct.
-- Magnetic field arcs animate in real time as electric discharges (last iteration).
-- 2D mode unchanged from earlier — still working.
-- Distraction-related code is gone — searches for `flare`, `eclipsed`, `useDistractionDetection` won't find game-relevant uses.
-- `useSessionStore` no longer has stability/flare fields.
-
-Open follow-ups the user might want next:
-- 3D galaxy snapshot (currently only 2D snapshots in archive)
-- Github Actions to auto-build standalone+extension on push to main and publish as Releases
-- Maybe tone down or tune neutron-star arc displacement strength if too chaotic
-- Could add `time-of-day` scene tint based on actual hour
-- The user has Telegram channel `t.me/samurin_talk` linked in About modal
+9. **Dev tools** in Status tab (only `import.meta.env.DEV`): `+100 / +500 / +5000 Stardust`, `+2000 ◇ Particles`, `Reset`. Not visible in production. (TODO in roadmap: `?dev=1` URL flag for prod.)
 
 ## Common gotchas
 
-- **Zustand v5** uses Object.is comparison. Selectors returning a NEW object every render → infinite loop. Always select primitives or stable refs.
+- **Zustand v5** uses `Object.is` comparison. Selectors returning a new object every render → infinite loop. Always select primitives or stable refs.
 - **R3F v8** required because we're on React 18 — don't upgrade R3F to v9/v10 without React 19.
 - **vite-plugin-singlefile** with `assetsInlineLimit: 100_000_000` inlines all imports as base64 → standalone HTML is ~10 MB with textures.
-- **Solar System Scope textures** licensed CC-BY-4.0 — attribution is in About modal, don't remove it.
-- **Service worker / PWA** disabled in standalone and extension configs (only standard `vite build` produces SW).
-- After heavy refactors HMR may show stale code → restart dev with `pkill -f vite && rm -rf node_modules/.vite && npx vite --host 127.0.0.1 --port 5173`.
+- **Solar System Scope textures** licensed CC-BY-4.0 — attribution is in About modal, don't remove.
+- **Service worker / PWA** disabled in standalone and extension configs (only standard `vite build` produces SW). Update flow: users see old version once after redeploy, then refresh shows new.
+- **Beget WHOIS lag** — fresh `.app` registration takes 30 min – 4 h before DNS propagates. Don't panic if external WHOIS shows the domain "free" right after registration.
+- After heavy refactors HMR may show stale code → `pkill -f vite && rm -rf node_modules/.vite && npx vite --host 127.0.0.1 --port 5173`.
 
 ## Quick verification when picking up
 
@@ -154,4 +133,16 @@ npx tsc --noEmit       # should pass with no errors
 npm run dev            # dev server on :5173
 ```
 
-User has Russian locale, so UI defaults to RU. Toggle via "EN" button in header.
+Russian locale users get RU by default. Toggle via Settings → Language.
+
+## Open follow-ups
+
+The full living roadmap is at `/Users/romansamurin/cosmodoro-kb/wiki/roadmap.md`. Short version:
+
+- **Backgrounds need real visual differentiation** — currently they all look very similar to the user. Differentiate via star density, color tint, optional decorative layers.
+- **Constellation Sky** — preserved galaxies as a constellation graph
+- **Real-time astronomy events** — morning star buff, full moon, etc.
+- **Sound mixer** — layer 2–3 presets simultaneously
+- **NASA / nature sound samples** — ocean, rain, whale song, plasma recordings
+- **`?dev=1` URL flag** for accessing dev tools on production
+- **PWA update banner** — "new version available" toast

@@ -45,7 +45,7 @@ export function useSessionTimer({ onSessionComplete, onStageChange }: Props = {}
       // Native notification when tab is hidden
       if (cosmos.notificationsEnabled && document.hidden && 'Notification' in window && Notification.permission === 'granted') {
         try {
-          new Notification('COSMOS', {
+          new Notification('Cosmodoro', {
             body: completedMode === 'work' ? 'Focus complete' : 'Orbit complete',
             silent: false,
           });

@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "COSMOS — Focus Timer",
-  "short_name": "COSMOS",
+  "name": "Cosmodoro — Focus Timer",
+  "short_name": "Cosmodoro",
   "version": "0.1.0",
   "description": "Pomodoro focus timer with cosmic system progression. Build your own solar system one focus session at a time.",
   "action": {
-    "default_title": "Open COSMOS",
+    "default_title": "Open Cosmodoro",
     "default_icon": {
       "16": "icon-192.png",
       "48": "icon-192.png",

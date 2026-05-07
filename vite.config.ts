@@ -10,8 +10,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon-192.png', 'icon-512.png', 'icon-maskable.png'],
       manifest: {
-        name: 'COSMOS',
-        short_name: 'COSMOS',
+        name: 'Cosmodoro',
+        short_name: 'Cosmodoro',
         description: 'Pomodoro focus app with cosmic system progression',
         theme_color: '#000000',
         background_color: '#000000',

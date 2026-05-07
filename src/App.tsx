@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { CosmicScene3D } from './components/cosmos3d/CosmicScene3D';
@@ -13,6 +13,7 @@ import { useSessionStore } from './state/useSessionStore';
 import { useCosmosStore } from './state/useCosmosStore';
 import { soundscape } from './lib/soundscape/SoundscapeManager';
 import { playClickSound } from './lib/soundscape/click';
+import { playLevelUpSound, playSessionStartSound } from './lib/soundscape/effects';
 import { Drop } from './lib/drops/randomDrop';
 
 export function App() {
@@ -29,8 +30,18 @@ export function App() {
         setTimeout(() => setDrop(null), 4000);
       }
     },
-    onStageChange: () => {},
+    onStageChange: () => playLevelUpSound(),
   });
+
+  // Maturity level rise — same sound as stage change, deduped against stage callback.
+  const maturityLevel = useCosmosStore(s => s.maturityLevel);
+  const prevMaturity = useRef(maturityLevel);
+  useEffect(() => {
+    if (maturityLevel > prevMaturity.current) {
+      playLevelUpSound();
+    }
+    prevMaturity.current = maturityLevel;
+  }, [maturityLevel]);
 
   const sessionStatus = useSessionStore(s => s.status);
   const reducedMotion = useCosmosStore(s => s.reducedMotion);
@@ -42,6 +53,15 @@ export function App() {
     if (sessionStatus === 'work') soundscape.applyScene('work');
     else if (sessionStatus === 'break') soundscape.applyScene('break');
     else soundscape.applyScene('idle');
+  }, [sessionStatus]);
+
+  // Session start cue — only on idle → work/break (not on resume from paused).
+  const prevStatus = useRef(sessionStatus);
+  useEffect(() => {
+    if (prevStatus.current === 'idle' && (sessionStatus === 'work' || sessionStatus === 'break')) {
+      playSessionStartSound();
+    }
+    prevStatus.current = sessionStatus;
   }, [sessionStatus]);
 
   // Global UI click sound — fires on any <button>, range slider, or [role="button"]

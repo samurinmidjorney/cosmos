@@ -13,7 +13,7 @@ export function Header({ onOpenArchive, onOpenRules, onOpenAbout, onOpenSettings
   const t = useT();
   return (
     <header className="app-header">
-      <h1 className="app-title">COSMOS</h1>
+      <h1 className="app-title">Cosmodoro</h1>
       <div className="header-actions">
         <button className="btn-circle header-btn" onClick={onOpenRules} aria-label={t('header.rules')} title={t('header.rules')}>
           <BookOpen size={18} />

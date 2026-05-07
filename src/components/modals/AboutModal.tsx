@@ -9,16 +9,24 @@ export function AboutModal({ open, onClose }: Props) {
   return (
     <Modal open={open} title={t('about.title')} onClose={onClose}>
       <div className="about-content">
-        <p className="about-tagline">{t('about.tagline')}</p>
+        <header className="about-head">
+          <div className="about-meta-row">
+            <span className="about-kicker">{t('about.kicker')}</span>
+            <span className="about-version">v0.1.0</span>
+          </div>
+          <p className="about-tagline">{t('about.tagline')}</p>
+        </header>
 
-        <div className="about-meta">
-          <Row label={t('about.version')} value="0.1.0" />
-          <Row label={t('about.builtWith')} value="React · Zustand · Tone.js · SVG" />
-          <Row label={t('about.data')} value={t('about.dataValue')} />
-        </div>
+        <section className="about-block">
+          <span className="about-label">{t('about.madeBy')}</span>
+          <span className="about-author-name">{t('about.authorName')}</span>
+        </section>
 
-        <div className="about-author">
-          <span className="about-section-label">{t('about.madeBy')}</span>
+        <section className="about-channel">
+          <div className="about-channel-text">
+            <span className="about-label">{t('about.channel')}</span>
+            <span className="about-channel-desc">{t('about.channelDesc')}</span>
+          </div>
           <a
             className="about-link"
             href="https://t.me/samurin_talk"
@@ -28,84 +36,138 @@ export function AboutModal({ open, onClose }: Props) {
             <Send size={16} />
             <span>t.me/samurin_talk</span>
           </a>
-          <p className="about-author-note">{t('about.authorNote')}</p>
-        </div>
+        </section>
 
-        <div className="about-credits">
-          <span className="about-section-label">{t('about.credits')}</span>
-          <p className="about-credits-text">
-            {t('about.creditsText')}{' '}
-            <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer" className="about-credits-link">
-              solarsystemscope.com/textures
-            </a>
-          </p>
-        </div>
+        <footer className="about-credits">
+          {t('about.creditsText')}{' '}
+          <a
+            href="https://www.solarsystemscope.com/textures/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="about-credits-link"
+          >
+            solarsystemscope.com/textures
+          </a>
+        </footer>
       </div>
 
       <style>{`
-        .about-content { display: flex; flex-direction: column; gap: 24px; }
-        .about-tagline {
-          font-size: 14px; line-height: 1.6; color: var(--text-secondary);
-          margin: 0;
-        }
-        .about-meta {
-          display: flex; flex-direction: column; gap: 0;
-          border: 1px solid var(--border-soft);
-          border-radius: var(--radius-md);
-          padding: 8px 16px;
-        }
-        .about-row {
-          display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-          padding: 8px 0;
-          border-bottom: 1px solid var(--border-soft);
-        }
-        .about-row:last-child { border-bottom: none; }
-        .about-row-label {
-          font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary);
-          flex-shrink: 0;
-        }
-        .about-row-value {
-          font-size: 13px; color: var(--text-primary); text-align: right;
+        .about-content {
+          display: flex;
+          flex-direction: column;
+          gap: 40px;
         }
 
-        .about-author { display: flex; flex-direction: column; gap: 8px; }
-        .about-section-label {
-          font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary);
+        .about-head {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
         }
-        .about-link {
-          display: inline-flex; align-items: center; gap: 8px;
-          padding: 16px;
-          border: 1px solid var(--border-medium);
-          border-radius: var(--radius-pill);
+        .about-meta-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: baseline;
+          gap: 16px;
+        }
+        .about-kicker {
+          font-size: 12px;
+          color: var(--text-tertiary);
+          letter-spacing: 0.02em;
+        }
+        .about-version {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          color: var(--text-tertiary);
+          letter-spacing: 0.04em;
+        }
+        .about-tagline {
+          font-size: 18px;
+          line-height: 1.5;
+          font-weight: 400;
           color: var(--text-primary);
+          margin: 0;
+          max-width: 44ch;
+          letter-spacing: -0.005em;
+        }
+
+        .about-block {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .about-label {
+          font-size: 10px;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: var(--text-tertiary);
+        }
+        .about-author-name {
+          font-size: 18px;
+          font-weight: 500;
+          color: var(--text-primary);
+          letter-spacing: -0.005em;
+        }
+
+        .about-channel {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 16px 32px;
+          align-items: center;
+        }
+        .about-channel-text {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .about-channel-desc {
+          font-size: 16px;
+          font-weight: 400;
+          color: var(--text-primary);
+          line-height: 1.4;
+          letter-spacing: -0.005em;
+        }
+
+        .about-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 16px 24px;
+          background: var(--text-primary);
+          border: 1px solid var(--text-primary);
+          border-radius: var(--radius-pill);
+          color: var(--bg-primary);
           text-decoration: none;
           font-size: 14px;
+          font-weight: 500;
           letter-spacing: 0.02em;
-          transition: all 0.2s;
-          width: fit-content;
+          transition: opacity 0.2s;
+          white-space: nowrap;
         }
-        .about-link:hover {
-          background: rgba(255,255,255,0.05);
-          border-color: var(--border-strong);
-        }
-        .about-author-note {
-          font-size: 12px; color: var(--text-tertiary); margin: 0; line-height: 1.5;
-        }
+        .about-link:hover { opacity: 0.85; }
 
-        .about-credits { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border-soft); }
-        .about-credits-text { font-size: 11px; color: var(--text-tertiary); margin: 0; line-height: 1.5; }
-        .about-credits-link { color: var(--text-secondary); text-decoration: underline; text-decoration-color: var(--border-medium); text-underline-offset: 2px; }
+        .about-credits {
+          font-family: var(--font-mono);
+          font-size: 10px;
+          letter-spacing: 0.04em;
+          color: var(--text-tertiary);
+          line-height: 1.6;
+        }
+        .about-credits-link {
+          color: var(--text-secondary);
+          text-decoration: underline;
+          text-decoration-color: var(--border-medium);
+          text-underline-offset: 2px;
+          transition: color 0.2s;
+        }
         .about-credits-link:hover { color: var(--text-primary); }
+
+        @media (max-width: 540px) {
+          .about-channel {
+            grid-template-columns: 1fr;
+            gap: 16px;
+          }
+        }
       `}</style>
     </Modal>
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="about-row">
-      <span className="about-row-label">{label}</span>
-      <span className="about-row-value">{value}</span>
-    </div>
   );
 }

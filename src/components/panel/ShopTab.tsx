@@ -6,6 +6,7 @@ import { PHENOMENA } from '../../lib/catalogs/phenomena';
 import { BACKGROUNDS } from '../../lib/catalogs/backgrounds';
 import { STAR_TYPES, StarTypeId } from '../../lib/catalogs/starTypes';
 import { useT, useLang, getCatalogName, getCatalogDesc } from '../../lib/i18n';
+import { playPurchaseSound } from '../../lib/soundscape/effects';
 
 type Cat = 'gravitational' | 'orbital' | 'phenomena' | 'background' | 'star';
 
@@ -101,18 +102,23 @@ export function ShopTab() {
   }, [items, ownedGravitational, ownedOrbital, ownedPhenomena, ownedBackgrounds, unlockedStarTypes]);
 
   const onBuy = (item: typeof items[number]) => {
-    if (item.ownedKey === 'gravitational') buyG(item.id);
-    else if (item.ownedKey === 'orbital') buyO(item.id, item.cost);
-    else if (item.ownedKey === 'phenomena') buyP(item.id, item.cost);
-    else if (item.ownedKey === 'backgrounds') buyB(item.id, item.cost);
-    else unlockStar(item.id as StarTypeId, item.cost);
+    let ok = false;
+    if (item.ownedKey === 'gravitational') ok = buyG(item.id);
+    else if (item.ownedKey === 'orbital') ok = buyO(item.id, item.cost);
+    else if (item.ownedKey === 'phenomena') ok = buyP(item.id, item.cost);
+    else if (item.ownedKey === 'backgrounds') ok = buyB(item.id, item.cost);
+    else ok = unlockStar(item.id as StarTypeId, item.cost);
+    if (ok) playPurchaseSound();
   };
 
   return (
     <div className="shop-tab">
       <div className="shop-balance">
         <span className="shop-balance-label">{t('status.particles')}</span>
-        <span className="shop-balance-value">{particles}</span>
+        <span className="shop-balance-value">
+          <span className="shop-balance-icon">◇</span>
+          {particles}
+        </span>
       </div>
 
       <div className="shop-cats">
@@ -215,12 +221,21 @@ export function ShopTab() {
           color: var(--text-tertiary);
         }
         .shop-balance-value {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
           font-family: var(--font-mono);
           font-size: 32px;
           font-weight: 500;
           letter-spacing: 0.04em;
           color: var(--text-primary);
           font-variant-numeric: tabular-nums;
+          line-height: 1;
+        }
+        .shop-balance-icon {
+          font-size: 18px;
+          color: var(--text-tertiary);
+          font-weight: 400;
         }
 
         .shop-cats {

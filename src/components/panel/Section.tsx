@@ -21,32 +21,36 @@ export function Section({ title, description, collapsible, defaultCollapsed, chi
         onClick={onClick}
         role={collapsible ? 'button' : undefined}
       >
-        <div>
-          <span className="section-title">{title}</span>
+        <span className="section-title">{title}</span>
+        <div className="section-header-right">
           {description && <span className="section-desc">{description}</span>}
+          {collapsible && (
+            <ChevronDown
+              size={14}
+              style={{
+                opacity: 0.5,
+                transition: 'transform 0.2s',
+                transform: collapsed ? 'rotate(-90deg)' : 'rotate(0deg)',
+              }}
+            />
+          )}
         </div>
-        {collapsible && (
-          <ChevronDown
-            size={14}
-            style={{
-              opacity: 0.5,
-              transition: 'transform 0.2s',
-              transform: collapsed ? 'rotate(-90deg)' : 'rotate(0deg)',
-            }}
-          />
-        )}
       </div>
       {!collapsed && <div className="section-content">{children}</div>}
       <style>{`
-        .mission-section { margin-bottom: 20px; }
+        .mission-section { margin-bottom: 24px; }
         .section-header {
           display: flex;
           justify-content: space-between;
           align-items: baseline;
           width: 100%;
-          padding: 6px 0;
-          border-bottom: 1px solid var(--border-soft);
+          padding: 8px 0;
           background: transparent;
+        }
+        .section-header-right {
+          display: flex;
+          align-items: baseline;
+          gap: 8px;
         }
         .section-title {
           font-size: 11px;
@@ -58,13 +62,12 @@ export function Section({ title, description, collapsible, defaultCollapsed, chi
         .section-desc {
           font-size: 10px;
           color: var(--text-tertiary);
-          margin-left: 8px;
         }
         .section-content {
           display: flex;
           flex-direction: column;
           gap: 8px;
-          margin-top: 12px;
+          margin-top: 16px;
         }
       `}</style>
     </div>

@@ -55,10 +55,14 @@ export interface CosmosState {
   starSwitches: number;
 
   reducedMotion: boolean;
+  reducedMotionPreference: 'auto' | 'on' | 'off';
   soundPreset: string;
   soundVolume: number;
   language: 'en' | 'ru';
-  viewMode: '2d' | '3d';
+  notificationsEnabled: boolean;
+  auto3DRotate: boolean;
+  autoStartBreak: boolean;
+  uiClicksEnabled: boolean;
 
   // actions
   awardSessionRewards: (args: {
@@ -82,11 +86,16 @@ export interface CosmosState {
   addLegendaryDrop: (id: string) => void;
   addCosmeticDrop: (id: string) => void;
   setReducedMotion: (v: boolean) => void;
+  setReducedMotionPreference: (p: 'auto' | 'on' | 'off') => void;
   setSoundPreset: (id: string) => void;
   setSoundVolume: (v: number) => void;
   setLanguage: (l: 'en' | 'ru') => void;
-  setViewMode: (m: '2d' | '3d') => void;
+  setNotificationsEnabled: (v: boolean) => void;
+  setAuto3DRotate: (v: boolean) => void;
+  setAutoStartBreak: (v: boolean) => void;
+  setUiClicksEnabled: (v: boolean) => void;
   resetForNewGalaxy: () => void;
+  resetAllProgress: () => void;
 }
 
 const initialSystem: CurrentSystem = {
@@ -163,10 +172,14 @@ export const useCosmosStore = create<CosmosState>()(
       starSwitches: 0,
 
       reducedMotion: false,
+      reducedMotionPreference: 'auto',
       soundPreset: 'silent',
       soundVolume: 50,
       language: (typeof navigator !== 'undefined' && navigator.language?.startsWith('ru') ? 'ru' : 'en'),
-      viewMode: '2d',
+      notificationsEnabled: false,
+      auto3DRotate: true,
+      autoStartBreak: false,
+      uiClicksEnabled: true,
 
       awardSessionRewards: ({ minutes, perfect, survivedFlare, durationKey, startedHour, eclipsed }) => {
         const owned = get().ownedGravitational;
@@ -417,10 +430,14 @@ export const useCosmosStore = create<CosmosState>()(
       },
 
       setReducedMotion: (v) => set({ reducedMotion: v }),
+      setReducedMotionPreference: (p) => set({ reducedMotionPreference: p }),
       setSoundPreset: (id) => set({ soundPreset: id }),
       setSoundVolume: (v) => set({ soundVolume: v }),
       setLanguage: (l) => set({ language: l }),
-      setViewMode: (m) => set({ viewMode: m }),
+      setNotificationsEnabled: (v) => set({ notificationsEnabled: v }),
+      setAuto3DRotate: (v) => set({ auto3DRotate: v }),
+      setAutoStartBreak: (v) => set({ autoStartBreak: v }),
+      setUiClicksEnabled: (v) => set({ uiClicksEnabled: v }),
 
       resetForNewGalaxy: () => {
         set(s => ({
@@ -430,6 +447,48 @@ export const useCosmosStore = create<CosmosState>()(
             startedAt: Date.now(),
           },
         }));
+      },
+
+      resetAllProgress: () => {
+        const s = get();
+        const lang = s.language;
+        const reducedMotionPreference = s.reducedMotionPreference;
+        const soundPreset = s.soundPreset;
+        const soundVolume = s.soundVolume;
+        set({
+          currentSystem: { ...initialSystem, startedAt: Date.now() },
+          lifetimeStardust: 0,
+          maturityLevel: 0,
+          particles: 0,
+          unlockedStarTypes: ['yellow-dwarf'],
+          ownedGravitational: [],
+          ownedOrbital: [],
+          ownedPhenomena: [],
+          ownedBackgrounds: ['deep-void'],
+          legendaryDrops: [],
+          cosmeticDrops: [],
+          activeBackground: 'deep-void',
+          activeStarType: 'yellow-dwarf',
+          streakDays: 0,
+          lastSessionDate: '',
+          freezeAvailable: false,
+          dailyMissions: generateMissions(todayKey(), DAILY_POOL, 3),
+          dailyKey: todayKey(),
+          weeklyMissions: generateMissions(weekKey(), WEEKLY_POOL, 1),
+          weeklyKey: weekKey(),
+          monthlyMissions: generateMissions(monthKey(), MONTHLY_POOL, 1),
+          monthlyKey: monthKey(),
+          unlockedAchievements: [],
+          totalSessions: 0,
+          totalPerfectRuns: 0,
+          totalFocusMinutes: 0,
+          starSwitches: 0,
+          // preserve user preferences
+          language: lang,
+          reducedMotionPreference,
+          soundPreset,
+          soundVolume,
+        });
       },
     }),
     {

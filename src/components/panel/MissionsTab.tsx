@@ -47,10 +47,10 @@ export function MissionsTab() {
       </Section>
 
       <style>{`
-        .ach-row { display: flex; flex-direction: column; padding: 8px 10px; border: 1px solid var(--border-soft); border-radius: var(--radius-md); opacity: 0.55; }
+        .ach-row { display: flex; flex-direction: column; padding: 8px 16px; border: 1px solid var(--border-soft); border-radius: var(--radius-md); opacity: 0.55; }
         .ach-row.unlocked { opacity: 1; border-color: var(--border-medium); background: rgba(255,255,255,0.02); }
         .ach-text { font-size: 12px; color: var(--text-primary); }
-        .ach-desc { font-size: 10px; color: var(--text-tertiary); margin-top: 2px; }
+        .ach-desc { font-size: 10px; color: var(--text-tertiary); margin-top: 4px; }
       `}</style>
     </div>
   );
@@ -75,7 +75,7 @@ function MissionCard({ m, onClaim, t, lang }: { m: Mission; onClaim: () => void;
       </div>
       <style>{`
         .mission-card {
-          padding: 10px 12px;
+          padding: 16px;
           border: 1px solid var(--border-soft);
           border-radius: var(--radius-md);
           background: rgba(255,255,255,0.015);
@@ -88,7 +88,7 @@ function MissionCard({ m, onClaim, t, lang }: { m: Mission; onClaim: () => void;
         .mission-bar-fill { height: 100%; background: var(--text-primary); transition: width 0.4s; }
         .mission-meta { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); }
         .mission-reward { margin-left: auto; color: var(--text-secondary); }
-        .mission-claim { padding: 4px 10px; font-size: 10px; }
+        .mission-claim { padding: 8px 16px; font-size: 10px; }
         .mission-claimed { color: var(--text-tertiary); }
       `}</style>
     </div>

@@ -24,13 +24,14 @@ export function Scene3D() {
   const ownedOrbital = useCosmosStore(s => s.ownedOrbital);
   const ownedPhenomena = useCosmosStore(s => s.ownedPhenomena);
   const activeBg = useCosmosStore(s => s.activeBackground);
+  const auto3DRotate = useCosmosStore(s => s.auto3DRotate);
   const cfg = getBackground3D(activeBg);
 
   return (
     <Canvas
       className="cosmic-scene-canvas"
       camera={{ position: [0, 9, 34], fov: 45, near: 0.1, far: 500 }}
-      gl={{ antialias: true, alpha: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping }}
+      gl={{ antialias: true, alpha: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, preserveDrawingBuffer: true }}
       dpr={[1, 2]}
     >
       <color attach="background" args={['#020207']} />
@@ -54,7 +55,7 @@ export function Scene3D() {
         rotateSpeed={0.5}
         minDistance={5}
         maxDistance={120}
-        autoRotate
+        autoRotate={auto3DRotate}
         autoRotateSpeed={0.12}
         target={[0, 0, 0]}
       />

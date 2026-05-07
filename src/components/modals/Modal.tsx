@@ -34,13 +34,13 @@ export function Modal({ open, title, onClose, children }: Props) {
         }
         .modal-head {
           display: flex; justify-content: space-between; align-items: center;
-          padding: 20px 24px;
+          padding: 24px;
           border-bottom: 1px solid var(--border-soft);
         }
         .modal-head h2 { font-size: 16px; font-weight: 500; letter-spacing: 0.04em; }
         .modal-close { width: 32px; height: 32px; }
         .modal-body {
-          padding: 20px 24px 24px;
+          padding: 24px;
           overflow-y: auto;
           scrollbar-width: thin;
           scrollbar-color: rgba(255,255,255,0.15) transparent;

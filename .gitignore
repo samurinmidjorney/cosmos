@@ -6,3 +6,4 @@ cosmos-extension.zip
 *.local
 .DS_Store
 .vite
+*.tsbuildinfo

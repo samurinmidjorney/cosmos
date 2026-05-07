@@ -110,8 +110,9 @@ export function ShopTab() {
 
   return (
     <div className="shop-tab">
-      <div className="shop-header">
-        <span className="particles-balance">◇ {particles}</span>
+      <div className="shop-balance">
+        <span className="shop-balance-label">{t('status.particles')}</span>
+        <span className="shop-balance-value">{particles}</span>
       </div>
 
       <div className="shop-cats">
@@ -198,22 +199,48 @@ export function ShopTab() {
       </div>
 
       <style>{`
-        .shop-tab { display: flex; flex-direction: column; gap: 12px; }
-        .shop-header { display: flex; justify-content: flex-end; }
-        .particles-balance { font-family: var(--font-mono); font-size: 14px; color: var(--text-primary); letter-spacing: 0.04em; }
+        .shop-tab { display: flex; flex-direction: column; gap: 16px; }
 
-        .shop-cats { display: flex; flex-wrap: wrap; gap: 4px; }
+        .shop-balance {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          padding: 16px 0 8px;
+        }
+        .shop-balance-label {
+          font-size: 10px;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: var(--text-tertiary);
+        }
+        .shop-balance-value {
+          font-family: var(--font-mono);
+          font-size: 32px;
+          font-weight: 500;
+          letter-spacing: 0.04em;
+          color: var(--text-primary);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .shop-cats {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+        }
         .shop-cat-btn {
-          padding: 6px 10px;
+          padding: 8px 8px;
           border: 1px solid var(--border-soft);
           background: transparent;
           color: var(--text-secondary);
           font-size: 10px;
-          letter-spacing: 0.1em;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
           border-radius: var(--radius-pill);
-          transition: all 0.2s;
+          transition: background 0.2s, color 0.2s, border-color 0.2s;
+          white-space: nowrap;
         }
+        .shop-cat-btn:hover { color: var(--text-primary); border-color: var(--border-medium); }
         .shop-cat-btn[data-active="true"] {
           background: rgba(255,255,255,0.08);
           color: var(--text-primary);
@@ -221,11 +248,11 @@ export function ShopTab() {
         }
 
         .wishlist-preview {
-          padding: 10px 12px;
+          padding: 16px;
           border: 1px solid var(--border-soft);
           border-radius: var(--radius-md);
           background: rgba(255,255,255,0.015);
-          display: flex; flex-direction: column; gap: 6px;
+          display: flex; flex-direction: column; gap: 8px;
         }
         .wishlist-preview .label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-tertiary); }
         .wishlist-row { display: flex; justify-content: space-between; align-items: baseline; }
@@ -234,18 +261,21 @@ export function ShopTab() {
 
         .shop-grid { display: flex; flex-direction: column; gap: 8px; }
         .shop-card {
-          padding: 10px 12px;
+          padding: 16px;
           border: 1px solid var(--border-soft);
           border-radius: var(--radius-md);
-          display: flex; flex-direction: column; gap: 6px;
+          display: flex; flex-direction: column; gap: 8px;
           background: rgba(255,255,255,0.015);
+          min-height: 144px;
         }
+        .shop-sub { flex: 1 1 auto; }
+        .shop-card-foot { margin-top: auto; }
         .shop-card-head { display: flex; justify-content: space-between; align-items: baseline; }
         .shop-name { font-size: 12px; color: var(--text-primary); }
         .shop-tier { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; color: var(--text-tertiary); }
         .shop-sub { font-size: 10px; color: var(--text-tertiary); line-height: 1.3; }
         .shop-card-foot { display: flex; justify-content: flex-end; align-items: center; }
-        .shop-action { font-size: 11px; padding: 5px 12px; }
+        .shop-action { font-size: 11px; padding: 8px 16px; }
         .shop-action:disabled { opacity: 0.4; cursor: not-allowed; }
         .shop-owned, .shop-lock { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--text-tertiary); text-transform: uppercase; }
 

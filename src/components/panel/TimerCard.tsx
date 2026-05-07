@@ -79,18 +79,18 @@ export function TimerCard() {
           flex-direction: column;
           align-items: center;
           gap: 16px;
-          padding: 20px 24px 24px;
+          padding: 24px;
         }
         .mode-toggle {
           display: flex;
           gap: 4px;
-          padding: 3px;
+          padding: 4px;
           background: rgba(255,255,255,0.04);
           border-radius: var(--radius-pill);
           border: 1px solid var(--border-soft);
         }
         .mode-btn {
-          padding: 6px 16px;
+          padding: 8px 16px;
           font-size: 11px;
           letter-spacing: 0.1em;
           border: none;
@@ -107,10 +107,10 @@ export function TimerCard() {
 
         .duration-pills {
           display: flex;
-          gap: 6px;
+          gap: 8px;
         }
         .duration-pills .btn-pill {
-          padding: 6px 14px;
+          padding: 8px 16px;
           font-size: 12px;
           font-family: var(--font-mono);
         }
@@ -123,12 +123,12 @@ export function TimerCard() {
           line-height: 1;
           color: var(--text-primary);
           font-variant-numeric: tabular-nums;
-          margin: 4px 0;
+          margin: 8px 0;
         }
 
         .timer-controls {
           display: flex;
-          gap: 12px;
+          gap: 16px;
         }
         .timer-controls .btn-circle:disabled { opacity: 0.4; cursor: not-allowed; }
       `}</style>

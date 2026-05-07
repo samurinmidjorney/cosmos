@@ -1,27 +1,17 @@
 import { Suspense, lazy } from 'react';
-import { CosmicScene } from './CosmicScene';
-import { useCosmosStore } from '../../state/useCosmosStore';
 import { useSessionStore } from '../../state/useSessionStore';
 import { useT, useLang } from '../../lib/i18n';
 import { Drop, dropLabel } from '../../lib/drops/randomDrop';
 
-// Lazy-load the 3D bundle so the regular 2D experience stays small.
 const Scene3D = lazy(() =>
-  import('../cosmos3d/Scene3D').then(m => ({ default: m.Scene3D }))
+  import('./Scene3D').then(m => ({ default: m.Scene3D }))
 );
 
 interface Props {
-  flashKey: number;
   drop: Drop | null;
 }
 
-export function CosmicSceneSwitch(props: Props) {
-  const viewMode = useCosmosStore(s => s.viewMode);
-  if (viewMode === '3d') return <CosmicScene3DContainer {...props} />;
-  return <CosmicScene {...props} />;
-}
-
-function CosmicScene3DContainer({ drop }: Props) {
+export function CosmicScene3D({ drop }: Props) {
   const t = useT();
   const lang = useLang();
   const status = useSessionStore(s => s.status);
@@ -70,7 +60,7 @@ function CosmicScene3DContainer({ drop }: Props) {
           display: flex;
           gap: 8px;
           align-items: center;
-          padding: 6px 14px;
+          padding: 8px 16px;
           background: rgba(0,0,0,0.5);
           border: 1px solid var(--border-soft);
           border-radius: var(--radius-pill);

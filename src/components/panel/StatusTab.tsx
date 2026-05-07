@@ -44,7 +44,7 @@ export function StatusTab() {
       {import.meta.env.DEV && (
         <>
           <hr className="status-divider" />
-          <span className="stat-label" style={{ marginTop: 4 }}>{t('status.devTools')}</span>
+          <span className="stat-label" style={{ marginTop: 8 }}>{t('status.devTools')}</span>
           <div className="dev-row">
             <button className="btn-pill dev-btn" onClick={() => grantStardust(100)}>+100</button>
             <button className="btn-pill dev-btn" onClick={() => grantStardust(500)}>+500</button>
@@ -56,18 +56,18 @@ export function StatusTab() {
       )}
 
       <style>{`
-        .status-tab { display: flex; flex-direction: column; gap: 10px; }
+        .status-tab { display: flex; flex-direction: column; gap: 8px; }
         .status-divider { border: none; height: 1px; background: var(--border-soft); margin: 8px 0; }
-        .stat-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; }
+        .stat-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; }
         .stat-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
         .stat-value { font-size: 13px; color: var(--text-primary); }
         .stat-value.mono { font-family: var(--font-mono); }
-        .bar-row { display: flex; flex-direction: column; gap: 6px; padding: 6px 0; }
-        .bar-track { height: 3px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+        .bar-row { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .bar-track { height: 2px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
         .bar-fill { height: 100%; background: var(--text-primary); border-radius: 999px; transition: width 0.6s ease; }
         .bar-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); }
-        .dev-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-        .dev-btn { padding: 4px 10px; font-size: 10px; }
+        .dev-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .dev-btn { padding: 8px 16px; font-size: 10px; }
       `}</style>
     </div>
   );

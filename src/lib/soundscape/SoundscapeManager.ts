@@ -26,10 +26,19 @@ class Soundscape {
 
   async setPreset(id: PresetId) {
     if (id === this.currentId) return;
-    this.disposeCurrent();
     this.currentId = id;
-    if (id === 'silent') return;
+    if (id === 'silent') {
+      // Reverb/delay tails can ring out past dispose() — mute master immediately.
+      try {
+        const Tone = await loadTone();
+        Tone.getDestination().mute = true;
+      } catch {}
+      this.disposeCurrent();
+      return;
+    }
+    this.disposeCurrent();
     const Tone = await loadTone();
+    Tone.getDestination().mute = false;
     if (!this.started) {
       try { await Tone.start(); } catch {}
       this.started = true;

@@ -20,9 +20,9 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { err
           background: '#200', minHeight: '100vh', whiteSpace: 'pre-wrap',
           fontSize: 12, lineHeight: 1.5,
         }}>
-          <h2 style={{ fontSize: 16, marginBottom: 12 }}>Runtime error</h2>
+          <h2 style={{ fontSize: 16, marginBottom: 16 }}>Runtime error</h2>
           <div style={{ color: '#ff8888' }}>{String(this.state.error)}</div>
-          <pre style={{ marginTop: 12, color: '#fcc' }}>{this.state.error.stack}</pre>
+          <pre style={{ marginTop: 16, color: '#fcc' }}>{this.state.error.stack}</pre>
         </div>
       );
     }

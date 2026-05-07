@@ -1,23 +1,25 @@
 import { useEffect, useState } from 'react';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
-import { CosmicSceneSwitch } from './components/cosmos/CosmicSceneSwitch';
+import { CosmicScene3D } from './components/cosmos3d/CosmicScene3D';
 import { TimerCard } from './components/panel/TimerCard';
 import { TabsCard } from './components/panel/TabsCard';
 import { GalaxyArchive } from './components/modals/GalaxyArchive';
 import { RulesModal } from './components/modals/RulesModal';
 import { AboutModal } from './components/modals/AboutModal';
+import { SettingsModal } from './components/modals/SettingsModal';
 import { useSessionTimer } from './hooks/useSessionTimer';
 import { useSessionStore } from './state/useSessionStore';
 import { useCosmosStore } from './state/useCosmosStore';
 import { soundscape } from './lib/soundscape/SoundscapeManager';
+import { playClickSound } from './lib/soundscape/click';
 import { Drop } from './lib/drops/randomDrop';
 
 export function App() {
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
-  const [flashKey, setFlashKey] = useState(0);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [drop, setDrop] = useState<Drop | null>(null);
 
   useSessionTimer({
@@ -27,11 +29,12 @@ export function App() {
         setTimeout(() => setDrop(null), 4000);
       }
     },
-    onStageChange: () => setFlashKey(k => k + 1),
+    onStageChange: () => {},
   });
 
   const sessionStatus = useSessionStore(s => s.status);
   const reducedMotion = useCosmosStore(s => s.reducedMotion);
+  const reducedMotionPreference = useCosmosStore(s => s.reducedMotionPreference);
   const setReducedMotion = useCosmosStore(s => s.setReducedMotion);
 
   // Sync sound scene
@@ -41,14 +44,31 @@ export function App() {
     else soundscape.applyScene('idle');
   }, [sessionStatus]);
 
-  // Detect prefers-reduced-motion
+  // Global UI click sound — fires on any <button>, range slider, or [role="button"]
   useEffect(() => {
+    function onPointerDown(e: PointerEvent) {
+      if (!useCosmosStore.getState().uiClicksEnabled) return;
+      const t = e.target as HTMLElement | null;
+      if (!t) return;
+      const btn = t.closest('button, [role="button"], input[type="range"]');
+      if (!btn) return;
+      if ((btn as HTMLButtonElement).disabled) return;
+      playClickSound();
+    }
+    document.addEventListener('pointerdown', onPointerDown, true);
+    return () => document.removeEventListener('pointerdown', onPointerDown, true);
+  }, []);
+
+  // Reduced-motion: combine preference with system pref
+  useEffect(() => {
+    if (reducedMotionPreference === 'on') { setReducedMotion(true); return; }
+    if (reducedMotionPreference === 'off') { setReducedMotion(false); return; }
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => setReducedMotion(mq.matches);
     sync();
     mq.addEventListener?.('change', sync);
     return () => mq.removeEventListener?.('change', sync);
-  }, [setReducedMotion]);
+  }, [setReducedMotion, reducedMotionPreference]);
 
   return (
     <div className="app-layout" data-reduced-motion={reducedMotion}>
@@ -56,8 +76,9 @@ export function App() {
         onOpenArchive={() => setArchiveOpen(true)}
         onOpenRules={() => setRulesOpen(true)}
         onOpenAbout={() => setAboutOpen(true)}
+        onOpenSettings={() => setSettingsOpen(true)}
       />
-      <CosmicSceneSwitch flashKey={flashKey} drop={drop} />
+      <CosmicScene3D drop={drop} />
       <div className="right-panel">
         <TimerCard />
         <TabsCard />
@@ -66,6 +87,7 @@ export function App() {
       <GalaxyArchive open={archiveOpen} onClose={() => setArchiveOpen(false)} />
       <RulesModal open={rulesOpen} onClose={() => setRulesOpen(false)} />
       <AboutModal open={aboutOpen} onClose={() => setAboutOpen(false)} />
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>
   );
 }

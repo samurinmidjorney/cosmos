@@ -27,7 +27,7 @@ p { margin: 0; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 18px;
+  padding: 8px 16px;
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-pill);
   background: transparent;
@@ -136,26 +136,30 @@ p { margin: 0; }
 
 .tab-bar {
   display: flex;
-  gap: 6px;
-  padding: 16px 16px 0;
+  gap: 4px;
+  padding: 4px;
+  margin: 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill);
   flex: 0 0 auto;
 }
 .tab-bar button {
   flex: 1;
-  padding: 8px 10px;
+  padding: 8px 16px;
   background: transparent;
-  border: 1px solid var(--border-soft);
+  border: none;
   border-radius: var(--radius-pill);
   color: var(--text-secondary);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  transition: all 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
+.tab-bar button:hover { color: var(--text-primary); }
 .tab-bar button[data-active="true"] {
-  background: rgba(255,255,255,0.08);
-  border-color: var(--border-medium);
+  background: rgba(255,255,255,0.1);
   color: var(--text-primary);
 }
 
@@ -164,7 +168,7 @@ p { margin: 0; }
   overflow-y: auto;
   overflow-x: hidden;
   min-height: 0;
-  padding: 16px 24px 24px;
+  padding: 8px 24px 24px;
   scrollbar-width: thin;
   scrollbar-color: rgba(255,255,255,0.15) transparent;
 }
@@ -196,6 +200,7 @@ p { margin: 0; }
       "footer";
     grid-template-rows: auto 50vh auto auto;
     padding: 16px;
+    gap: 16px;
     max-height: none;
   }
   .right-panel { height: auto; }

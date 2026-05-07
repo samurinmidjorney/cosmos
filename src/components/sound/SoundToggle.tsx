@@ -74,20 +74,20 @@ export function SoundToggle() {
           background: var(--bg-elevated);
           border: 1px solid var(--border-medium);
           border-radius: var(--radius-md);
-          padding: 14px;
+          padding: 16px;
           z-index: 10;
-          display: flex; flex-direction: column; gap: 12px;
-          box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+          display: flex; flex-direction: column; gap: 16px;
+          box-shadow: 0 16px 40px rgba(0,0,0,0.6);
         }
-        .sound-presets { display: flex; flex-direction: column; gap: 4px; }
+        .sound-presets { display: flex; flex-direction: column; gap: 8px; }
         .preset-card {
-          padding: 8px 10px;
+          padding: 8px 16px;
           background: transparent;
           border: 1px solid var(--border-soft);
           border-radius: var(--radius-md);
           color: var(--text-primary);
           text-align: left;
-          display: flex; flex-direction: column; gap: 2px;
+          display: flex; flex-direction: column; gap: 4px;
           transition: all 0.2s;
         }
         .preset-card:hover { border-color: var(--border-medium); background: rgba(255,255,255,0.02); }
@@ -97,7 +97,7 @@ export function SoundToggle() {
         }
         .preset-label { font-size: 12px; }
         .preset-desc { font-size: 10px; color: var(--text-tertiary); }
-        .vol-row { display: flex; align-items: center; gap: 8px; padding-top: 4px; border-top: 1px solid var(--border-soft); }
+        .vol-row { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border-soft); }
         .vol-label { font-size: 9px; letter-spacing: 0.12em; color: var(--text-tertiary); }
         .vol-slider { flex: 1; accent-color: white; }
         .vol-value { font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); width: 24px; text-align: right; }

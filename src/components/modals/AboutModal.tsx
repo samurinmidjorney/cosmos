@@ -52,11 +52,11 @@ export function AboutModal({ open, onClose }: Props) {
           display: flex; flex-direction: column; gap: 0;
           border: 1px solid var(--border-soft);
           border-radius: var(--radius-md);
-          padding: 4px 14px;
+          padding: 8px 16px;
         }
         .about-row {
           display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-          padding: 10px 0;
+          padding: 8px 0;
           border-bottom: 1px solid var(--border-soft);
         }
         .about-row:last-child { border-bottom: none; }
@@ -73,8 +73,8 @@ export function AboutModal({ open, onClose }: Props) {
           font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary);
         }
         .about-link {
-          display: inline-flex; align-items: center; gap: 10px;
-          padding: 12px 16px;
+          display: inline-flex; align-items: center; gap: 8px;
+          padding: 16px;
           border: 1px solid var(--border-medium);
           border-radius: var(--radius-pill);
           color: var(--text-primary);
@@ -92,7 +92,7 @@ export function AboutModal({ open, onClose }: Props) {
           font-size: 12px; color: var(--text-tertiary); margin: 0; line-height: 1.5;
         }
 
-        .about-credits { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; border-top: 1px solid var(--border-soft); }
+        .about-credits { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border-soft); }
         .about-credits-text { font-size: 11px; color: var(--text-tertiary); margin: 0; line-height: 1.5; }
         .about-credits-link { color: var(--text-secondary); text-decoration: underline; text-decoration-color: var(--border-medium); text-underline-offset: 2px; }
         .about-credits-link:hover { color: var(--text-primary); }

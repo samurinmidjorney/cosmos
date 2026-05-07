@@ -203,7 +203,7 @@
   right: 16px;
   font-size: 10px;
   letter-spacing: 0.1em;
-  padding: 6px 12px;
+  padding: 8px 16px;
   background: transparent;
   border: 1px solid var(--border-soft);
   color: var(--text-tertiary);
@@ -216,12 +216,12 @@
 
 .drop-banner {
   position: absolute;
-  top: 70px;
+  top: 72px;
   right: 24px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 8px 16px;
   background: rgba(0, 0, 0, 0.7);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-pill);

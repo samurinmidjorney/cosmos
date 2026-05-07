@@ -37,9 +37,20 @@ export function useSessionTimer({ onSessionComplete, onStageChange }: Props = {}
       const s = useSessionStore.getState();
       const cosmos = useCosmosStore.getState();
       const oldStage = cosmos.currentSystem.stage;
+      const completedMode = s.mode;
 
       // Play chime — fire-and-forget, non-blocking
       playSessionEndChime(s.mode);
+
+      // Native notification when tab is hidden
+      if (cosmos.notificationsEnabled && document.hidden && 'Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('COSMOS', {
+            body: completedMode === 'work' ? 'Focus complete' : 'Orbit complete',
+            silent: false,
+          });
+        } catch {}
+      }
 
       if (s.mode === 'work') {
         const drop = rollSessionDrop();
@@ -65,6 +76,14 @@ export function useSessionTimer({ onSessionComplete, onStageChange }: Props = {}
         onSessionComplete?.(drop);
       }
       s.complete();
+
+      // Auto-start break after Focus
+      if (completedMode === 'work' && cosmos.autoStartBreak) {
+        const session = useSessionStore.getState();
+        session.setMode('break');
+        // setMode resets remainingSeconds; status is now 'idle' so start() will work
+        useSessionStore.getState().start();
+      }
     }
   }, [onSessionComplete, onStageChange]);
 }

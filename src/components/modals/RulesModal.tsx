@@ -38,8 +38,8 @@ export function RulesModal({ open, onClose }: Props) {
       </div>
 
       <style>{`
-        .rules-content { display: flex; flex-direction: column; gap: 20px; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
-        .rules-content ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+        .rules-content { display: flex; flex-direction: column; gap: 24px; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
+        .rules-content ul { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
         .rules-content p { margin: 0 0 8px; }
         .rules-content p:last-child { margin-bottom: 0; }
       `}</style>
@@ -56,7 +56,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
         .rules-section h3 {
           font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
           color: var(--text-tertiary); margin-bottom: 8px;
-          padding-bottom: 6px; border-bottom: 1px solid var(--border-soft);
         }
       `}</style>
     </section>

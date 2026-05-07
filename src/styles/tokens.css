@@ -43,4 +43,14 @@
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-pill: 999px;
+
+  /* Spacing scale — 8px grid (4px half-step only for tight micro-gaps) */
+  --space-0: 0;
+  --space-half: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
 }

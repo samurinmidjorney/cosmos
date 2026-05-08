@@ -1,5 +1,5 @@
-// Centralized texture URLs. Vite picks up these imports and either hashes them
-// into dist/assets/ (normal/extension build) or inlines as base64 (standalone).
+// Centralized texture URLs. Vite picks up these imports and hashes them into
+// dist/assets/ on build.
 //
 // All textures from Solar System Scope (https://www.solarsystemscope.com/textures/)
 // licensed under CC BY 4.0. Required attribution lives in the About modal.

@@ -13,24 +13,21 @@ A Pomodoro focus timer where each completed session contributes mass to a 3D cos
 - @react-three/fiber **v8** + @react-three/drei v9 + @react-three/postprocessing v2 (locked — v9/10 of R3F require React 19)
 - three v0.184
 - Tone.js (lazy-loaded for soundscape) + raw Web Audio for one-shots (chime, click, effects)
-- vite-plugin-pwa, vite-plugin-singlefile
+- vite-plugin-pwa
 
 ## Build targets
 
 ```bash
-npm run dev              # local dev — http://127.0.0.1:5173
-npm run build            # standard PWA → dist/  (used for Beget deploy)
-npm run build:standalone # single HTML file → dist-standalone/index.html (~10 MB with textures inlined)
-npm run build:extension  # Chrome extension → dist-extension/ + cosmos-extension.zip
+npm run dev    # local dev — http://127.0.0.1:5173
+npm run build  # PWA → dist/ (used for Beget deploy)
 ```
 
 ## Deployment
 
-Hosted on **Beget shared hosting** at https://cosmodoro.app.
+Hosted on **Beget shared hosting** at https://cosmodoro.ru (the `.app` domain is pending registration; future migration via 301 redirect).
 - Account: `samurin88`, server `samurin88.beget.tech`
-- Site folder: `~/cosmodoro.app/public_html/`
-- Domain registered through Beget, Let's Encrypt SSL auto-issued
-- Also owned (parked / for redirect): `cosmodoro.ru`
+- Site folder: `~/cosmodoro.ru/public_html/`
+- Let's Encrypt SSL via Beget panel
 - Deploy: `npm run build` → zip `dist/` → upload via Beget File Manager → extract into `public_html/`
 
 Full deploy guide: `/Users/romansamurin/cosmodoro-kb/wiki/build-and-deploy.md`
@@ -119,9 +116,8 @@ Currently kept simple — basic Bloom + Vignette postprocessing only. There **wa
 
 - **Zustand v5** uses `Object.is` comparison. Selectors returning a new object every render → infinite loop. Always select primitives or stable refs.
 - **R3F v8** required because we're on React 18 — don't upgrade R3F to v9/v10 without React 19.
-- **vite-plugin-singlefile** with `assetsInlineLimit: 100_000_000` inlines all imports as base64 → standalone HTML is ~10 MB with textures.
 - **Solar System Scope textures** licensed CC-BY-4.0 — attribution is in About modal, don't remove.
-- **Service worker / PWA** disabled in standalone and extension configs (only standard `vite build` produces SW). Update flow: users see old version once after redeploy, then refresh shows new.
+- **Service worker / PWA** — `vite build` produces SW. Update flow: users see old version once after redeploy, then refresh shows new.
 - **Beget WHOIS lag** — fresh `.app` registration takes 30 min – 4 h before DNS propagates. Don't panic if external WHOIS shows the domain "free" right after registration.
 - After heavy refactors HMR may show stale code → `pkill -f vite && rm -rf node_modules/.vite && npx vite --host 127.0.0.1 --port 5173`.
 

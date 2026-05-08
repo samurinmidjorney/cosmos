@@ -35,9 +35,9 @@ const BREAK_END_NOTES: NoteSpec[] = [
 
 export function playSessionEndChime(mode: 'work' | 'break') {
   const volumePct = useCosmosStore.getState().soundVolume;
-  const masterGain = Math.pow(Math.max(0, volumePct) / 100, 2);
-  // Always play at least some volume so the cue is noticeable; cap at user volume.
-  const gainScale = Math.max(0.35, masterGain);
+  // Linear curve. Pedestal keeps the end-of-session cue audible even at very low volume.
+  const linear = Math.max(0, volumePct) / 100;
+  const gainScale = volumePct <= 0 ? 0 : Math.max(0.25, linear);
 
   const ctx = getCtx();
   if (!ctx) return;

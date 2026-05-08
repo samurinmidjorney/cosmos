@@ -16,9 +16,9 @@ function getCtx(): AudioContext | null {
 
 function effectGainScale(): number {
   const volumePct = useCosmosStore.getState().soundVolume;
-  const norm = Math.pow(Math.max(0, volumePct) / 100, 2);
-  // Pedestal so it stays audible at low volumes, capped to user volume otherwise
-  return Math.max(0.30, norm);
+  if (volumePct <= 0) return 0;
+  // Linear curve. Pedestal keeps one-shots audible at low volumes.
+  return Math.max(0.20, Math.max(0, volumePct) / 100);
 }
 
 function playBellNote(

@@ -4,7 +4,56 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
-    <title>Cosmodoro</title>
+
+    <title>Cosmodoro — focus timer that grows a galaxy</title>
+    <meta
+      name="description"
+      content="A minimalist Pomodoro focus app. Every minute you focus grows your own star, planets and galaxies. No accounts, no tracking — runs entirely in your browser."
+    />
+    <link rel="canonical" href="https://www.cosmodoro.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cosmodoro" />
+    <meta property="og:title" content="Cosmodoro — focus timer that grows a galaxy" />
+    <meta
+      property="og:description"
+      content="A minimalist Pomodoro focus app. Every minute you focus grows your own star, planets and galaxies. No accounts, no tracking — runs entirely in your browser."
+    />
+    <meta property="og:url" content="https://www.cosmodoro.app/" />
+    <meta property="og:image" content="https://www.cosmodoro.app/og_banner.png" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cosmodoro — focus timer that grows a galaxy" />
+    <meta
+      name="twitter:description"
+      content="A minimalist Pomodoro focus app. Every minute you focus grows your own star, planets and galaxies. No accounts, no tracking — runs entirely in your browser."
+    />
+    <meta name="twitter:image" content="https://www.cosmodoro.app/og_banner.png" />
+
+    <script>
+      // Localize title/meta for CIS (Russian-locale) visitors. Googlebot crawls
+      // with an English locale, so search snippets stay English by design.
+      (function () {
+        if (!navigator.language || !navigator.language.toLowerCase().startsWith('ru')) return;
+        var title = 'Cosmodoro — фокус-таймер, который выращивает галактику';
+        var desc =
+          'Минималистичный помодоро-таймер. Каждая минута фокуса растит твою звезду, планеты и галактики. Без аккаунтов и трекинга — всё работает прямо в браузере.';
+        document.documentElement.lang = 'ru';
+        document.title = title;
+        var set = function (selector, attr, value) {
+          var el = document.querySelector(selector);
+          if (el) el.setAttribute(attr, value);
+        };
+        set('meta[name="description"]', 'content', desc);
+        set('meta[property="og:title"]', 'content', title);
+        set('meta[property="og:description"]', 'content', desc);
+        set('meta[property="og:locale"]', 'content', 'ru_RU');
+        set('meta[name="twitter:title"]', 'content', title);
+        set('meta[name="twitter:description"]', 'content', desc);
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />

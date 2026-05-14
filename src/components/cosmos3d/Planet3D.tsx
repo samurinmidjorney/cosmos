@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
 import { OrbitalVariant } from '../../lib/catalogs/orbital';
+import { useMotionTime } from './useMotionTime';
 import { TEX } from '../../textures';
 
 interface Props {
@@ -76,8 +77,9 @@ function TexturedBody({ spec, size, spinSpeed }: { spec: Extract<PlanetSpec, { k
     texture.needsUpdate = true;
   }, [texture]);
 
+  const motionTime = useMotionTime();
   useFrame((state) => {
-    if (ref.current) ref.current.rotation.y = state.clock.elapsedTime * spinSpeed;
+    if (ref.current) ref.current.rotation.y = motionTime(state) * spinSpeed;
   });
 
   const tint = spec.tint ? new THREE.Color(...spec.tint) : new THREE.Color(1, 1, 1);
@@ -108,8 +110,9 @@ function StarLikeBody({ size, tint, intensity, spinSpeed }: { size: number; tint
     sunTex.anisotropy = 4;
   }, [sunTex]);
 
+  const motionTime = useMotionTime();
   useFrame((state) => {
-    if (ref.current) ref.current.rotation.y = state.clock.elapsedTime * spinSpeed * 0.5;
+    if (ref.current) ref.current.rotation.y = motionTime(state) * spinSpeed * 0.5;
   });
 
   const color = new THREE.Color(...tint);

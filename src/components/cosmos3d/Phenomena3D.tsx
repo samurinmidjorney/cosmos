@@ -1,6 +1,8 @@
 import { useEffect, useState, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useCosmosStore } from '../../state/useCosmosStore';
+import { useMotionTime } from './useMotionTime';
 
 interface Props { ownedPhenomena: string[]; }
 
@@ -13,11 +15,12 @@ interface ShootingStar {
 }
 
 export function Phenomena3D({ ownedPhenomena }: Props) {
+  const reducedMotion = useCosmosStore(s => s.reducedMotion);
   return (
     <>
-      {ownedPhenomena.includes('shooting-star') && <ShootingStars />}
-      {ownedPhenomena.includes('passing-comet-major') && <PassingComet />}
-      {ownedPhenomena.includes('cosmic-flare') && <CosmicFlare />}
+      {ownedPhenomena.includes('shooting-star') && !reducedMotion && <ShootingStars />}
+      {ownedPhenomena.includes('passing-comet-major') && !reducedMotion && <PassingComet />}
+      {ownedPhenomena.includes('cosmic-flare') && <CosmicFlare reducedMotion={reducedMotion} />}
     </>
   );
 }
@@ -98,12 +101,17 @@ function PassingComet() {
   );
 }
 
-function CosmicFlare() {
+function CosmicFlare({ reducedMotion }: { reducedMotion: boolean }) {
   const lightRef = useRef<THREE.PointLight>(null);
+  const motionTime = useMotionTime();
   useFrame((state) => {
     if (!lightRef.current) return;
+    if (reducedMotion) {
+      lightRef.current.intensity = 0.12;
+      return;
+    }
     // Slow brightening pulses
-    const v = Math.pow(Math.sin(state.clock.elapsedTime * 0.18) * 0.5 + 0.5, 4);
+    const v = Math.pow(Math.sin(motionTime(state) * 0.18) * 0.5 + 0.5, 4);
     lightRef.current.intensity = v * 0.4;
   });
   return <pointLight ref={lightRef} color="#88ccff" position={[0, 0, 0]} distance={60} decay={2} intensity={0} />;

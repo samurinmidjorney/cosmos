@@ -11,6 +11,7 @@ import { Stars3D } from './Stars3D';
 import { Skybox3D } from './Skybox3D';
 import { Phenomena3D } from './Phenomena3D';
 import { getBackground3D } from './backgrounds3d';
+import { useMotionTime } from './useMotionTime';
 import { useCosmosStore } from '../../state/useCosmosStore';
 import { ORBITAL, OrbitalItem, OrbitalVariant } from '../../lib/catalogs/orbital';
 import { Stage } from '../../lib/progression/stages';
@@ -85,6 +86,7 @@ export function Scene3D() {
   const ownedPhenomena = useCosmosStore(s => s.ownedPhenomena);
   const activeBg = useCosmosStore(s => s.activeBackground);
   const auto3DRotate = useCosmosStore(s => s.auto3DRotate);
+  const reducedMotion = useCosmosStore(s => s.reducedMotion);
   const cfg = getBackground3D(activeBg);
 
   return (
@@ -116,8 +118,8 @@ export function Scene3D() {
         rotateSpeed={0.5}
         minDistance={5}
         maxDistance={120}
-        autoRotate={auto3DRotate}
-        autoRotateSpeed={0.12}
+        autoRotate={auto3DRotate && !reducedMotion}
+        autoRotateSpeed={reducedMotion ? 0 : 0.12}
         target={[0, 0, 0]}
       />
 
@@ -168,10 +170,11 @@ function OrbitingPlanet({ item, radius, ry, inclination }: { item: OrbitalItem; 
   const groupRef = useRef<THREE.Group>(null);
   const initialPhase = (item.initialAngle * Math.PI) / 180;
   const angularSpeed = (Math.PI * 2) / Math.max(8, item.period);
+  const motionTime = useMotionTime();
 
   useFrame((state) => {
     if (!groupRef.current) return;
-    const t = state.clock.elapsedTime;
+    const t = motionTime(state);
     const angle = initialPhase + t * angularSpeed;
     groupRef.current.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * ry);
   });
@@ -295,8 +298,9 @@ function DustRing({ radius }: { radius: number }) {
     return { positions, sizes };
   }, [radius]);
 
+  const motionTime = useMotionTime();
   useFrame((state) => {
-    if (ref.current) ref.current.rotation.y = state.clock.elapsedTime * 0.04;
+    if (ref.current) ref.current.rotation.y = motionTime(state) * 0.04;
   });
 
   return (
@@ -345,9 +349,10 @@ function AsteroidRing({ radius, dense }: { radius: number; dense?: boolean }) {
     rotSeed: Math.random() * Math.PI * 2,
   })), [count]);
 
+  const motionTime = useMotionTime();
   useFrame((state) => {
     if (!ref.current) return;
-    const t = state.clock.elapsedTime * 0.05;
+    const t = motionTime(state) * 0.05;
     seed.forEach((a, i) => {
       const ang = a.angle + t;
       tempObj.position.set(

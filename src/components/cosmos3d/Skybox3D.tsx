@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useMotionTime } from './useMotionTime';
 import { TEX } from '../../textures';
 
 interface Props {
@@ -20,8 +21,9 @@ export function Skybox3D({ milkyWayVisibility, tint }: Props) {
     tex.anisotropy = 4;
   }, [tex]);
 
+  const motionTime = useMotionTime();
   useFrame((state) => {
-    if (ref.current) ref.current.rotation.y = state.clock.elapsedTime * 0.003;
+    if (ref.current) ref.current.rotation.y = motionTime(state) * 0.003;
   });
 
   if (milkyWayVisibility <= 0.001) return null;

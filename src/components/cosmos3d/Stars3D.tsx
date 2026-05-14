@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { hashString, seededRandom } from '../../lib/utils/seededRandom';
+import { useMotionTime } from './useMotionTime';
 
 interface Props {
   count?: number;
@@ -43,8 +44,9 @@ export function Stars3D({ count = 4000, tint = [1, 1, 1], seed = 'stars3d' }: Pr
     return { positions, colors, sizes };
   }, [count, tint, seed]);
 
+  const motionTime = useMotionTime();
   useFrame((state) => {
-    if (ref.current) ref.current.rotation.y = state.clock.elapsedTime * 0.005;
+    if (ref.current) ref.current.rotation.y = motionTime(state) * 0.005;
   });
 
   return (

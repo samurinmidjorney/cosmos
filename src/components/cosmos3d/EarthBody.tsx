@@ -1,6 +1,7 @@
 import { useRef, useMemo } from 'react';
 import { useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useMotionTime } from './useMotionTime';
 import { TEX } from '../../textures';
 
 interface Props { size: number; }
@@ -55,8 +56,9 @@ export function EarthBody({ size }: Props) {
     uLightDir: { value: new THREE.Vector3(1, 0, 0) },
   }), []);
 
+  const motionTime = useMotionTime();
   useFrame((state) => {
-    const t = state.clock.elapsedTime;
+    const t = motionTime(state);
     if (earthRef.current) earthRef.current.rotation.y = t * 0.05;
     if (cloudRef.current) cloudRef.current.rotation.y = t * 0.06;
     // Update light direction relative to the body's world position

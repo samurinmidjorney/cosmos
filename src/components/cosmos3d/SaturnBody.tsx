@@ -1,6 +1,7 @@
 import { useRef, useMemo } from 'react';
 import { useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useMotionTime } from './useMotionTime';
 import { TEX } from '../../textures';
 
 interface Props { size: number; }
@@ -94,8 +95,9 @@ export function SaturnBody({ size }: Props) {
     return g;
   }, [size]);
 
+  const motionTime = useMotionTime();
   useFrame((state) => {
-    const t = state.clock.elapsedTime;
+    const t = motionTime(state);
     if (planetRef.current) planetRef.current.rotation.y = t * 0.04;
     if (groupRef.current) {
       const wp = groupRef.current.getWorldPosition(new THREE.Vector3());

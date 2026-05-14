@@ -2,6 +2,7 @@ import { useRef, useMemo } from 'react';
 import { useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
 import { StarTypeId } from '../../lib/catalogs/starTypes';
+import { useMotionTime } from './useMotionTime';
 import { TEX } from '../../textures';
 
 interface Props { starType: StarTypeId; }
@@ -277,8 +278,9 @@ function SingleStar({ spec }: { spec: StarSpec }) {
     uColorHot:  { value: new THREE.Color(...spec.colorHot) },
   }), [sunTex, spec]);
 
+  const motionTime = useMotionTime();
   useFrame((state) => {
-    const t = state.clock.elapsedTime;
+    const t = motionTime(state);
     uniforms.uTime.value = t;
     if (meshRef.current) {
       meshRef.current.rotation.y = t * spec.spinSpeed;
@@ -389,8 +391,9 @@ function Glare({ radius, scale, color }: { radius: number; scale: number; color:
 
 function BinarySystem() {
   const groupRef = useRef<THREE.Group>(null);
+  const motionTime = useMotionTime();
   useFrame((state) => {
-    if (groupRef.current) groupRef.current.rotation.y = state.clock.elapsedTime * 0.4;
+    if (groupRef.current) groupRef.current.rotation.y = motionTime(state) * 0.4;
   });
   const yellowSpec = STAR_SPECS['yellow-dwarf'];
   const whiteSpec = STAR_SPECS['white-dwarf'];
@@ -521,8 +524,9 @@ function ArcLayerMesh({ curve, layer, seed, displacement }: {
     uOpacity: { value: layer.opacity },
   }), [seed, displacement, layer.color, layer.opacity]);
 
+  const motionTime = useMotionTime();
   useFrame((state) => {
-    uniforms.uTime.value = state.clock.elapsedTime;
+    uniforms.uTime.value = motionTime(state);
   });
 
   return (
@@ -601,9 +605,10 @@ function MagneticField({ starRadius }: { starRadius: number }) {
 function PoleJet({ length, baseRadius, color, intensity }: { length: number; baseRadius: number; color: string; intensity: number }) {
   const matRef = useRef<THREE.MeshBasicMaterial>(null);
   const tex = getBeamTex();
+  const motionTime = useMotionTime();
   useFrame((state) => {
     if (!matRef.current) return;
-    const t = state.clock.elapsedTime;
+    const t = motionTime(state);
     // Pulse the jet brightness — sharp bursts every ~0.7s
     const pulse = 0.5 + 0.5 * Math.pow(Math.sin(t * 4.4) * 0.5 + 0.5, 6);
     matRef.current.opacity = intensity * pulse;
@@ -664,8 +669,9 @@ function NeutronStar({ spec }: { spec: StarSpec }) {
 
 function BlackHoleVisual({ radius }: { radius: number }) {
   const diskRef = useRef<THREE.Mesh>(null);
+  const motionTime = useMotionTime();
   useFrame((state) => {
-    if (diskRef.current) diskRef.current.rotation.z = state.clock.elapsedTime * 0.4;
+    if (diskRef.current) diskRef.current.rotation.z = motionTime(state) * 0.4;
   });
   return (
     <group>

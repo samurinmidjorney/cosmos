@@ -189,7 +189,7 @@ const PLASMA_FRAG = /* glsl */`
   }
   float fbm(vec3 p) {
     float v = 0.0; float a = 0.5;
-    for (int i = 0; i < 5; i++) { v += a * noise(p); p *= 2.05; a *= 0.5; }
+    for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.05; a *= 0.5; }
     return v;
   }
 

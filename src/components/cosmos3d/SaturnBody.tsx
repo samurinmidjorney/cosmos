@@ -1,4 +1,4 @@
-import { useRef, useMemo } from 'react';
+import { useRef, useMemo, useState, useEffect } from 'react';
 import { useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useMotionTime } from './useMotionTime';
@@ -76,8 +76,10 @@ export function SaturnBody({ size }: Props) {
     uLightPos: { value: new THREE.Vector3() },
   }), [ringMap, size]);
 
+  const [ringGeo, setRingGeo] = useState<THREE.RingGeometry | null>(null);
+
   // Build ring geometry with radial UVs (UV.x maps along inner→outer)
-  const ringGeo = useMemo(() => {
+  useEffect(() => {
     const inner = size * 1.3;
     const outer = size * 2.2;
     const segments = 128;
@@ -92,7 +94,11 @@ export function SaturnBody({ size }: Props) {
       uv.setXY(i, u, 0.5);
     }
     uv.needsUpdate = true;
-    return g;
+    setRingGeo(g);
+
+    return () => {
+      g.dispose();
+    };
   }, [size]);
 
   const motionTime = useMotionTime();
@@ -113,17 +119,19 @@ export function SaturnBody({ size }: Props) {
         <sphereGeometry args={[size, 64, 64]} />
         <meshStandardMaterial map={saturnMap} roughness={1.0} metalness={0} />
       </mesh>
-      <mesh rotation={[Math.PI / 2 + 0.4, 0, 0]}>
-        <primitive object={ringGeo} attach="geometry" />
-        <shaderMaterial
-          vertexShader={RING_VERT}
-          fragmentShader={RING_FRAG}
-          uniforms={ringUniforms}
-          transparent
-          depthWrite={false}
-          side={THREE.DoubleSide}
-        />
-      </mesh>
+      {ringGeo && (
+        <mesh rotation={[Math.PI / 2 + 0.4, 0, 0]}>
+          <primitive object={ringGeo} attach="geometry" />
+          <shaderMaterial
+            vertexShader={RING_VERT}
+            fragmentShader={RING_FRAG}
+            uniforms={ringUniforms}
+            transparent
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+      )}
     </group>
   );
 }
